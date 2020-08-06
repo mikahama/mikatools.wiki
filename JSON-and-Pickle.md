@@ -9,11 +9,13 @@ Handling JSON files
 
 Save an object to a file and closes the file stream. By default, the method sorts the dictionary keys in order. This very useful when taking a look at the data, but it takes time with large amounts of data.
 
-from mikatools import *
-json_dump({"key":"value"}, "data.json")
+    from mikatools import *
+    json_dump({"key":"value"}, "data.json")
 
 If the *password* parameter is set, the JSON file will be encrypted with [Fernet](https://cryptography.io/en/latest/fernet/).
 
+    from mikatools import *
+    json_dump({"key":"value"}, "data.json", password="passw0rd", salt="so_secret")
 
 ## json_load(file_path, default_dictionary=None, password=None, salt ="")
 
