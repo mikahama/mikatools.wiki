@@ -10,4 +10,17 @@ The mikatools.crypto file provides two classes that provide the cryptographic st
 
 ## About the encryption used
 
-Mikatools uses [Fernet encryption](https://cryptography.io/en/latest/fernet/).
+Mikatools uses [Fernet encryption](https://cryptography.io/en/latest/fernet/). All mikatools file handlers take in a password and a salt. The key used in the cryptographic process is derived from the two in the following way:
+
+    import base64
+    from cryptography.hazmat.backends import default_backend
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+            kdf = PBKDF2HMAC(
+                    algorithm=hashes.SHA256(),
+                    length=32,
+                    salt=salt.encode(),
+                    iterations=100000,
+                    backend=default_backend()
+                )
+            key = base64.urlsafe_b64encode(kdf.derive(password))
