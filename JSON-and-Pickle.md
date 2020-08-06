@@ -19,6 +19,16 @@ If the *password* parameter is set, the JSON file will be encrypted with [Fernet
 
 ## json_load(file_path, default_dictionary=None, password=None, salt ="")
 
+The method will load a UTF-8 encoded JSON file into the memory. If *default_dictionary* is set, the *default_dictionary* is returned if the *file* does not exist, is not available for reading or is not properly formatted.
+
+    from mikatools import *
+    data = json_load("data.json")
+
+If the *password* parameter is set, the file is decrypted while loading. 
+
+    from mikatools import *
+    data = json_load("data.json", password="passw0rd", salt="so_secret")
+
 # Pickle
 
 ## pickle_dump(data, file_path, password=None, salt="")
