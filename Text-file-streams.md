@@ -12,7 +12,7 @@ Save a file in UTF-8 format!
     f.write("hello")
     f.close()
 
-The above example is a minimal one for saving data in UTF-8 format. If *allow_overwrite* is False, the stream will not write on top of an existing file. With *append* set to True, the stream will write to the end of an existing file.
+The example above is a minimal one for saving data in UTF-8 format. If *allow_overwrite* is False, the stream will not write on top of an existing file. With *append* set to True, the stream will write to the end of an existing file.
 
 If the *password* parameter is set, open_write will return a mikatools.crypto.CryptoWriteStream object. This will encrypt anything written to the stream with [Fernet](https://cryptography.io/en/latest/fernet/). This stream works almost like a regular file stream.
 
