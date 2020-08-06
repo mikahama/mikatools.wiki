@@ -1,5 +1,5 @@
 * Always **UTF-8**! If you save anything with mikatools, you will know the file will be read correctly in any operating system!
-* In-built encryption/decryption, just pass *password* and *salt* parameters to use it!
+* Built-in encryption/decryption, just pass *password* and *salt* parameters to use it!
 
 # Saving a file
 
