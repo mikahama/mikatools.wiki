@@ -14,3 +14,12 @@ Mikatools makes it extremely easy to run Python code in parallel.
 
 	t = WorkerRunner(counter, jobs, 2)
 	t.start()
+
+In the example above, the method *counter(max)* will be run in parallel with the parameters from *jobs*.
+
+## WokrerRunner(function, kwarg_list, number_of_workers=4, run_as_threads=False)
+
+* *function* is the method that will be called with each item from the *kwarg_list*
+* *kwarg_list* is a list of keyword arguments. Once a new process is started, a keyword argument dictionary is passed from this list to the *function*
+* *number_of_workers* sets the number of parallel processes.
+* if *run_as_threads* is False, the tasks are run as processes, if it is set to True, they are run as threads.
