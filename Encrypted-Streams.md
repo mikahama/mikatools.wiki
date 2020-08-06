@@ -6,4 +6,7 @@ See how to
 
 # mikatools.crypto
 
-The mikatools.crypto file provides two classes that provide the cryptographic stream functionalities. *CryptoReadStream* and *CryptoWriteStream*
+The mikatools.crypto file provides two classes that provide the cryptographic stream functionalities. *CryptoReadStream* and *CryptoWriteStream*.
+
+## About the encryption used
+
