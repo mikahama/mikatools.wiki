@@ -24,6 +24,11 @@ If the *password* parameter is set, open_write will return a mikatools.crypto.Cr
 
 ## text_dump(file_path, text, allow_overwrite=True, append=False, password=None, salt="")
 
+This will save text to a file in UTF-8 and close the file stream. See _open_write_ for the parameters.
+
+    from mikatools import *
+    text_dump("file.txt", "text to save")
+
 # Opening a file
 
 ## open_read(file_path, password=None, salt="")
