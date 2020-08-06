@@ -10,3 +10,4 @@ The mikatools.crypto file provides two classes that provide the cryptographic st
 
 ## About the encryption used
 
+Mikatools uses [Fernet encryption](https://cryptography.io/en/latest/fernet/).
