@@ -23,3 +23,5 @@ In the example above, the method *counter(max)* will be run in parallel with the
 * *kwarg_list* is a list of keyword arguments. Once a new process is started, a keyword argument dictionary is passed from this list to the *function*
 * *number_of_workers* sets the number of parallel processes.
 * if *run_as_threads* is False, the tasks are run as processes, if it is set to True, they are run as threads.
+
+Threads or processes? By default, the jobs are run as processes. The limitation of this approach is that the parallel jobs will not share memory. Therefore, they cannot modify the same global variable, for example. With threads they would run using the same memory... However,  [threading is broken in Python](https://realpython.com/python-gil/#:~:text=The%20Python%20Global%20Interpreter%20Lock%20or%20GIL%2C%20in%20simple%20words,at%20any%20point%20in%20time.) and does not run truly in parallel, so I would not recommend using it.
