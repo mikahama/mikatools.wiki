@@ -24,3 +24,6 @@ Mikatools uses [Fernet encryption](https://cryptography.io/en/latest/fernet/). A
             backend=default_backend()
         )
     key = base64.urlsafe_b64encode(kdf.derive(password))
+    f = Fernet(key)
+
+For practical reasons, every time *write(text)* is called in *CryptoWriteStream*, the text is split by a new line (\n) and each split is encrypted separately. The line breaks are retained in the encrypted text. This is done so that *readline()* functionality in *CryptoReadStream* can easily read the file line by line. To enhance security, you can call *write(text, line_breaks=False)*, but this will make *readline()* read the entire file regardless of the line breaks in the plain text.
