@@ -1,8 +1,19 @@
 * Save JSON in UTF-8 in a human readable format. This means pretty printing and not escaping Unicode characters.
+* Dead easy encryption!
 
 # JSON
 
+Handling JSON files
+
 ## json_dump(data, file_path, sort_keys=True,  allow_overwrite=True, append=False, password=None, salt="")
+
+Save an object to a file and closes the file stream. By default, the method sorts the dictionary keys in order. This very useful when taking a look at the data, but it takes time with large amounts of data.
+
+from mikatools import *
+json_dump({"key":"value"}, "data.json")
+
+If the *password* parameter is set, the JSON file will be encrypted with [Fernet](https://cryptography.io/en/latest/fernet/).
+
 
 ## json_load(file_path, default_dictionary=None, password=None, salt ="")
 
