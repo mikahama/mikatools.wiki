@@ -31,6 +31,28 @@ If the *password* parameter is set, the file is decrypted while loading.
 
 # Pickle
 
+A faster way of writing the code needed for pickling. Mikatools also supports encrypting and decrypting pickle files.
+
 ## pickle_dump(data, file_path, password=None, salt="")
 
+Save an object to a file and closes the file stream.
+
+    from mikatools import *
+    pickle_dump({"key":"value"}, "data.bin")
+
+If the *password* parameter is set, the pickle file will be encrypted with [Fernet](https://cryptography.io/en/latest/fernet/).
+
+    from mikatools import *
+    pickle_dump({"key":"value"}, "data.bin", password="passw0rd", salt="so_secret")
+
 ## pickle_load(file_path, password=None, salt="")
+
+The method will load a pickle file into the memory.
+
+    from mikatools import *
+    data = pickle_load("data.bin")
+
+If the *password* parameter is set, the file is decrypted while loading. 
+
+    from mikatools import *
+    data = pickle_load("data.bin", password="passw0rd", salt="so_secret")
