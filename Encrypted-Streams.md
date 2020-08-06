@@ -3,3 +3,7 @@ This page is for those who want to know more about the encrypted file streams in
 See how to 
 * [Encrypt text files when saving or loading](https://github.com/mikahama/mikatools/wiki/Text-file-streams)
 * [Encrypt JSON and pickle](https://github.com/mikahama/mikatools/wiki/JSON-and-Pickle)
+
+# mikatools.crypto
+
+The mikatools.crypto file provides two classes that provide the cryptographic stream functionalities. *CryptoReadStream* and *CryptoWriteStream*
