@@ -31,4 +31,22 @@ This will save text to a file in UTF-8 and close the file stream. See _open_writ
 
 # Opening a file
 
+Open a UTF-8 file
+
 ## open_read(file_path, password=None, salt="")
+
+    from mikatools import *
+    f = open_read("file.txt")
+    for line in f:
+        print(line)
+    f.close()
+
+The example above shows how to open and read a UTF-8 file.
+
+For opening files encrypted with mikatools, just pass the *password*. This will return a mikatools.crypto.CryptoReadStream object that behaves mostly like a regular file stream.
+
+    from mikatools import *
+    f = open_read("file.txt", password="passw0rd", salt="so_secret")
+    for line in f:
+        print(line)
+    f.close()
