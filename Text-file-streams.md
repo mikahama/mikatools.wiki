@@ -29,7 +29,7 @@ This will save text to a file in UTF-8 and close the file stream. See _open_writ
     from mikatools import *
     text_dump("file.txt", "text to save")
 
-# Opening a file
+# Reading a file
 
 Open a UTF-8 file
 
