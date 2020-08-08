@@ -66,3 +66,10 @@ If you happen to have the key as a string in memory, you can load that key as we
     private = crypto.load_key("-----BEGIN RSA PRIVATE KEY-----...The rest of the key")
 
 ### Saving a key
+
+You can use *save_key(key, path, key_password=None)* to save your private and public key. The optional parameter *key_password* will set a password for encrypting the RSA key.
+
+    from mikatools import crypto
+    private, public = crypto.generate_keys()
+    crypto.save_key(private, "id_rsa", key_password="your_optional_password")
+    crypto.save_key(public, "id_rsa.pub")
