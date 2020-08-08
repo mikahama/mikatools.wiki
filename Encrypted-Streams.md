@@ -34,6 +34,16 @@ Every time *write(text)* is called, the output is encoded with base64 and a bloc
 
 All mikatools file handlers (open_read, open_wrte, json_load, pickle_load...) accept two parameters for an asymmetric encryption: *key* and *key_password*. The *key* parameter can be a key object (from generate_keys or load_key) or it can be a file path or the RSA key as a string.
 
+Any of the following is possible:
+
+    from mikatools import crypto
+
+    private, public = crypto.generate_keys()
+    json_dump(secret_data, "secret.json", key=public)
+
+    json_dump(secret_data, "secret.json", key="/path/to/my/id_rsa.pub")
+    json_dump(secret_data, "secret.json", key="-----BEGIN RSA PRIVATE KEY-----...The rest of the key")
+
 ### Generating keys
 
     from mikatools import crypto
@@ -46,12 +56,12 @@ This generates a new private-public key pair.
 It is possible to load key from a file as well. If the key is encrypted, *key_password* parameter can be specified.
 
     from mikatools import crypto
-    public = load_key("id_rsa.pub")
-    private = load_key("id_rsa", key_password="my_secret_password")
+    public = crypto.load_key("id_rsa.pub")
+    private = crypto.load_key("id_rsa", key_password="my_secret_password")
 
 If you happen to have the key as a string in memory, you can load that key as well. NB the key must start with *-----BEGIN*. If the key is encrypted, *key_password* parameter can be specified.
 
     from mikatools import crypto
-    private = load_key("-----BEGIN RSA PRIVATE KEY-----...The rest of the key")
+    private = crypto.load_key("-----BEGIN RSA PRIVATE KEY-----...The rest of the key")
 
 ### Saving a key
