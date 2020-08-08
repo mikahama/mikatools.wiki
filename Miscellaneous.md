@@ -15,3 +15,13 @@ Returns the path where the Python script calling this method is located. Use joi
     >> /home/mikahama/mikatools
     script_path("subdir/file.txt")
     >> /home/mikahama/mikatools/subdir/file.txt
+
+# download_json(url, args={})
+
+Downloads a JSON from a URL. *args* are passed to requests.get()
+
+    from mikatools import *
+    j = download_json("http://example.com/json.json")
+    print(j)
+    >> {"message":"hello"}
+
