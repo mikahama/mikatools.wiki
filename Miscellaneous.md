@@ -5,3 +5,13 @@ A simple function for checking whether a file exists, use accept_directories=Tru
     from mikatools import *
     file_exists("/home/mikahama/file.txt")
     >> True
+
+# script_path(join_file=None)
+
+Returns the path where the Python script calling this method is located. Use join_file="file.txt" to append a file to this path.
+
+    from mikatools import *
+    script_path()
+    >> /home/mikahama/mikatools
+    script_path("subdir/file.txt")
+    >> /home/mikahama/mikatools/subdir/file.txt
