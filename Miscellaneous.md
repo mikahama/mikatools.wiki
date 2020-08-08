@@ -25,3 +25,10 @@ Downloads a JSON from a URL. *args* are passed to requests.get()
     print(j)
     >> {"message":"hello"}
 
+# download_file(url, path, show_progress=False)
+
+Downloads a file and saves it to a path. Use *show_progress=True* to show a progress bar.
+
+    from mikatools import *
+    download_file("http://example.com/data.bin", "data.bin")
+
