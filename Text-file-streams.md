@@ -5,7 +5,7 @@
 
 Save a file in UTF-8 format!
 
-## open_write(file_path, allow_overwrite=True, append=False, password=None, salt="")
+## open_write(file_path, allow_overwrite=True, append=False, password=None, salt="", key=None, key_password=None)
 
     form mikatools import *
     f = open_write("output.txt")
@@ -14,15 +14,23 @@ Save a file in UTF-8 format!
 
 The example above is a minimal one for saving data in UTF-8 format. If *allow_overwrite* is False, the stream will not write on top of an existing file. With *append* set to True, the stream will write to the end of an existing file.
 
-If the *password* parameter is set, open_write will return a mikatools.crypto.CryptoWriteStream object. This will encrypt anything written to the stream with [Fernet](https://cryptography.io/en/latest/fernet/). This stream works almost like a regular file stream.
+If the *password* parameter is set, open_write will return a mikatools.crypto.CryptoWriteStream object. This will encrypt anything written to the stream with [Fernet](https://cryptography.io/en/latest/fernet/). This is a symmetric encryption (the same password is used to encrypt and decrypt). This stream works almost like a regular file stream.
 
     form mikatools import *
     f = open_write("output.txt", password="passw0rd", salt="so_secret")
     f.write("my greatest secrets")
     f.close()
 
+If the *key* parameter is set, open_write will return a mikatools.crypto.CryptoWriteStream object. This will encrypt anything written to the stream with [RSA](https://simple.wikipedia.org/wiki/RSA_algorithm). This is an asymmetric encryption (public key is used to encrypt and private key to decrypt). This stream works almost like a regular file stream.
 
-## text_dump(file_path, text, allow_overwrite=True, append=False, password=None, salt="")
+    form mikatools import *
+    from mikatools import crypto
+    private, public = crypto.generate_keys()
+    f = open_write("output.txt", key=public)
+    f.write("my greatest secrets")
+    f.close()
+
+## text_dump(file_path, text, allow_overwrite=True, append=False, password=None, salt="", key=None, key_password=None)
 
 This will save text to a file in UTF-8 and close the file stream. See _open_write_ for the parameters.
 
