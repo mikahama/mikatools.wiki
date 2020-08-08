@@ -68,3 +68,5 @@ For opening files encrypted with mikatools asymmetric encryption, just pass a pr
     for line in f:
         print(line)
     f.close()
+
+Read more about [saving and loading the RSA keys](https://github.com/mikahama/mikatools/wiki/Encrypted-Streams#keys-and-asymmetric-encryption).
