@@ -30,6 +30,8 @@ If the *key* parameter is set, open_write will return a mikatools.crypto.CryptoW
     f.write("my greatest secrets")
     f.close()
 
+Read more about [saving and loading the RSA keys](https://github.com/mikahama/mikatools/wiki/Encrypted-Streams#keys-and-asymmetric-encryption).
+
 ## text_dump(file_path, text, allow_overwrite=True, append=False, password=None, salt="", key=None, key_password=None)
 
 This will save text to a file in UTF-8 and close the file stream. See _open_write_ for the parameters.
@@ -41,7 +43,7 @@ This will save text to a file in UTF-8 and close the file stream. See _open_writ
 
 Open a UTF-8 file
 
-## open_read(file_path, password=None, salt="")
+## open_read(file_path, password=None, salt="", key=None, key_password=None)
 
     from mikatools import *
     f = open_read("file.txt")
@@ -51,10 +53,18 @@ Open a UTF-8 file
 
 The example above shows how to open and read a UTF-8 file.
 
-For opening files encrypted with mikatools, just pass the *password*. This will return a mikatools.crypto.CryptoReadStream object that behaves mostly like a regular file stream.
+For opening files encrypted with mikatools symmetric encryption, just pass a *password* and *salt*. This will return a mikatools.crypto.CryptoReadStream object that behaves mostly like a regular file stream.
 
     from mikatools import *
     f = open_read("file.txt", password="passw0rd", salt="so_secret")
+    for line in f:
+        print(line)
+    f.close()
+
+For opening files encrypted with mikatools asymmetric encryption, just pass a private *key*. This will return a mikatools.crypto.CryptoReadStream object that behaves mostly like a regular file stream.
+
+    from mikatools import *
+    f = open_read("file.txt", key="/path/to/private_key/id_rsa")
     for line in f:
         print(line)
     f.close()
