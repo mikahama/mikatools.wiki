@@ -32,3 +32,15 @@ Downloads a file and saves it to a path. Use *show_progress=True* to show a prog
     from mikatools import *
     download_file("http://example.com/data.bin", "data.bin")
 
+# print_json_help(json_dictionary, indent=0, indent_char="  ")
+
+Prints a JSON formated help file
+    from mikatools import *
+    print_json_help({"key1":"value", "key2":[2,4], "key3":{"key":"value"}},indent=4, indent_char=" ")
+    >> - key1:
+    >>    value
+    >>    - key2:
+    >>        2, 4
+    >>    - key3:
+    >>        - key:
+    >>            value
