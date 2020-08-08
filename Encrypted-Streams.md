@@ -32,7 +32,7 @@ Every time *write(text)* is called, the output is encoded with base64 and a bloc
 
 ## Keys and asymmetric encryption
 
-All mikatools file handlers (open_read, open_wrte, json_load, pickle_load...) accept two parameters for an asymmetric encryption: *key* and *key_password*.
+All mikatools file handlers (open_read, open_wrte, json_load, pickle_load...) accept two parameters for an asymmetric encryption: *key* and *key_password*. The *key* parameter can be a key object (from generate_keys or load_key) or it can be a file path or the RSA key as a string.
 
 ### Generating keys
 
