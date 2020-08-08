@@ -37,12 +37,13 @@ All mikatools file handlers (open_read, open_wrte, json_load, pickle_load...) ac
 Any of the following is possible:
 
     from mikatools import crypto
+    from mikatools import *
 
     private, public = crypto.generate_keys()
     json_dump(secret_data, "secret.json", key=public)
 
     json_dump(secret_data, "secret.json", key="/path/to/my/id_rsa.pub")
-    json_dump(secret_data, "secret.json", key="-----BEGIN RSA PRIVATE KEY-----...The rest of the key")
+    json_dump(secret_data, "secret.json", key="-----BEGIN RSA PUBLIC KEY-----...The rest of the key")
 
 ### Generating keys
 
